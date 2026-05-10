@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { Navbar } from "./Navbar";
 import { Sidebar } from "./Sidebar";
+import { CompareTray } from "@/components/talent/CompareTray";
 
 interface LayoutProps {
   children: ReactNode;
@@ -16,6 +17,7 @@ export function Layout({ children }: LayoutProps) {
           {children}
         </main>
       </div>
+      <CompareTray />
     </div>
   );
 }

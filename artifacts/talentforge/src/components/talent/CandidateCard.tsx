@@ -1,9 +1,26 @@
 import { motion } from "framer-motion";
-import { Link, useLocation } from "wouter";
-import { CheckCircle2, Award, Zap } from "lucide-react";
+import { Link } from "wouter";
+import { CheckCircle2, Award, Zap, GitCompareArrows, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useCompare } from "@/context/CompareContext";
+import { cn } from "@/lib/utils";
+import toast from "react-hot-toast";
 
 export function CandidateCard({ candidate }: { candidate: any }) {
+  const { toggle, isPinned, canPin } = useCompare();
+  const pinned = isPinned(candidate.id);
+
+  const handlePin = () => {
+    if (!pinned && !canPin) {
+      toast.error("You can compare up to 3 candidates at once.");
+      return;
+    }
+    toggle(candidate);
+    if (!pinned) {
+      toast.success(`${candidate.name.split(" ")[0]} added to compare`);
+    }
+  };
+
   return (
     <motion.div
       layout
@@ -11,8 +28,21 @@ export function CandidateCard({ candidate }: { candidate: any }) {
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.2 }}
-      className="bg-card border border-border rounded-xl shadow-sm hover:shadow-md hover:border-primary/50 transition-all overflow-hidden flex flex-col h-full"
+      className={cn(
+        "bg-card border rounded-xl shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col h-full",
+        pinned
+          ? "border-primary ring-2 ring-primary/20 shadow-md"
+          : "border-border hover:border-primary/50"
+      )}
     >
+      {/* Compare pin banner */}
+      {pinned && (
+        <div className="flex items-center gap-2 px-4 py-2 bg-primary/5 border-b border-primary/20">
+          <Check className="w-3.5 h-3.5 text-primary" />
+          <span className="text-xs font-bold text-primary">Added to comparison</span>
+        </div>
+      )}
+
       <div className="p-5 flex-1 flex flex-col gap-4">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
@@ -84,12 +114,37 @@ export function CandidateCard({ candidate }: { candidate: any }) {
           </div>
         </div>
       </div>
-      <div className="p-4 bg-gray-50/80 border-t border-border flex gap-3">
+
+      {/* Compare toggle button */}
+      <div className="px-4 pt-2 pb-1">
+        <button
+          onClick={handlePin}
+          disabled={!pinned && !canPin}
+          className={cn(
+            "w-full flex items-center justify-center gap-2 h-8 rounded-md text-xs font-semibold border transition-all",
+            pinned
+              ? "bg-primary/5 border-primary/30 text-primary hover:bg-red-50 hover:text-red-600 hover:border-red-200"
+              : canPin
+                ? "bg-gray-50 border-gray-200 text-muted-foreground hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200"
+                : "bg-gray-50 border-gray-200 text-gray-300 cursor-not-allowed"
+          )}
+          data-testid={`compare-pin-${candidate.id}`}
+        >
+          <GitCompareArrows className="w-3.5 h-3.5" />
+          {pinned ? "Remove from Compare" : canPin ? "Add to Compare" : "Compare full (3/3)"}
+        </button>
+      </div>
+
+      <div className="p-4 pt-2 bg-gray-50/80 border-t border-border flex gap-3">
         <Link href={`/candidate/${candidate.id}`} className="flex-1">
-          <Button variant="outline" className="w-full bg-white font-semibold" data-testid={`button-view-journey-${candidate.id}`}>View Journey</Button>
+          <Button variant="outline" className="w-full bg-white font-semibold" data-testid={`button-view-journey-${candidate.id}`}>
+            View Journey
+          </Button>
         </Link>
         <Link href={`/messages?compose=${candidate.id}`} className="flex-1">
-          <Button className="w-full font-semibold shadow-sm" data-testid={`button-invite-${candidate.id}`}>Invite to Project</Button>
+          <Button className="w-full font-semibold shadow-sm" data-testid={`button-invite-${candidate.id}`}>
+            Invite to Project
+          </Button>
         </Link>
       </div>
     </motion.div>

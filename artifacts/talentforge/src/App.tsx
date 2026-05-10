@@ -12,7 +12,9 @@ import PayAnalytics from "@/pages/PayAnalytics";
 import CredentialVerifier from "@/pages/CredentialVerifier";
 import PostProject from "@/pages/PostProject";
 import MessagesInbox from "@/pages/MessagesInbox";
+import ComparePage from "@/pages/ComparePage";
 import { Layout } from "@/components/layout/Layout";
+import { CompareProvider } from "@/context/CompareContext";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +29,7 @@ function Router() {
         <Route path="/payments" component={PayAnalytics} />
         <Route path="/verify/:hash" component={CredentialVerifier} />
         <Route path="/messages" component={MessagesInbox} />
+        <Route path="/compare" component={ComparePage} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
@@ -37,11 +40,13 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
-        </WouterRouter>
-        <RadixToaster />
-        <HotToaster position="bottom-right" />
+        <CompareProvider>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <Router />
+          </WouterRouter>
+          <RadixToaster />
+          <HotToaster position="bottom-right" />
+        </CompareProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );
