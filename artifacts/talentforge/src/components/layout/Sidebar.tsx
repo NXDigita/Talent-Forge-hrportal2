@@ -26,12 +26,14 @@ export function Sidebar() {
   ];
 
   return (
-    <aside className="fixed inset-y-0 left-0 w-[240px] bg-white border-r border-border flex flex-col z-40 hidden md:flex">
+    <aside className="fixed inset-y-0 left-0 w-[240px] bg-card border-r border-border flex flex-col z-40 hidden md:flex">
       <div className="h-16 flex items-center px-6 border-b border-border">
         <Hexagon className="w-6 h-6 text-[#7C3AED] fill-[#7C3AED]/20 mr-2" />
         <div className="flex flex-col">
           <span className="font-bold text-foreground leading-tight">TalentForge</span>
-          <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">HR Portal <span className="opacity-60 lowercase normal-case tracking-normal">by Nexoraai</span></span>
+          <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">
+            HR Portal <span className="opacity-60 lowercase normal-case tracking-normal">by Nexoraai</span>
+          </span>
         </div>
       </div>
 
@@ -46,7 +48,7 @@ export function Sidebar() {
           </div>
         </div>
         <div className="mt-3">
-          <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-green-100 text-green-700">
+          <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
             Employer Pro
           </span>
         </div>
@@ -62,11 +64,13 @@ export function Sidebar() {
                   className={cn(
                     "w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors relative",
                     isActive
-                      ? "bg-blue-50 text-primary"
-                      : "text-muted-foreground hover:bg-gray-50 hover:text-foreground"
+                      ? "bg-accent text-primary"
+                      : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                   )}
                 >
-                  {isActive && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-primary rounded-r-full" />}
+                  {isActive && (
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-primary rounded-r-full" />
+                  )}
                   <item.icon className={cn("w-4 h-4 shrink-0", isActive ? "text-primary" : "text-muted-foreground")} />
                   <span className="flex-1 text-left">{item.label}</span>
                   {"badge" in item && (item as any).badge > 0 && (
@@ -90,7 +94,7 @@ export function Sidebar() {
           {SETTINGS_ITEMS.map((item) => (
             <button
               key={item.label}
-              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-muted-foreground hover:bg-gray-50 hover:text-foreground transition-colors"
+              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-muted-foreground hover:bg-accent/60 hover:text-foreground transition-colors"
             >
               <item.icon className="w-4 h-4" />
               {item.label}
@@ -99,12 +103,12 @@ export function Sidebar() {
         </nav>
       </div>
 
-      <div className="p-4 border-t border-border bg-gray-50/50">
+      <div className="p-4 border-t border-border bg-muted/30">
         <div className="flex flex-col gap-1">
           <span className="text-xs font-medium text-muted-foreground">Monthly Spend</span>
           <span className="text-xl font-bold font-mono text-primary tracking-tight">₹3,24,000</span>
-          <span className="text-[11px] text-green-600 font-medium">vs ₹8.1L avg — 60% saved</span>
-          <div className="w-full h-1.5 bg-gray-200 rounded-full mt-2 overflow-hidden">
+          <span className="text-[11px] text-green-600 dark:text-green-400 font-medium">vs ₹8.1L avg — 60% saved</span>
+          <div className="w-full h-1.5 bg-border rounded-full mt-2 overflow-hidden">
             <div className="h-full bg-primary rounded-full" style={{ width: '40%' }} />
           </div>
         </div>
