@@ -1,0 +1,631 @@
+BUILD: TalentForge HR Portal — Employer Acquisition & Performance Pay Platform
+BRAND: Nexoraai.co | Talent Forge
+STACK: React 18 + TypeScript + Vite + Tailwind CSS + Recharts + Framer Motion + Lucide React
+MODE: Single Page App — no backend, all mock data inline, React Router v6
+
+CONCEPT: This is the EMPLOYER SIDE of the Talent Forge two-sided marketplace.
+HR teams use this portal to discover skill-verified candidates, view their
+full simulation journey (TFES scores, NFT badges, project history), post
+projects, run AI-matched hiring pipelines, and release escrow-based
+milestone payments — all without reading a single resume.
+
+Inspired by:
+  GitHub     → Candidate profile browsing (like exploring repositories)
+  Vercel     → Hiring pipeline dashboard (like deployment workflows)
+  Cloudflare → Analytics, payments, credential verification (like security analytics)
+
+═══════════════════════════════════════════════════════
+DESIGN SYSTEM — LIGHT ENTERPRISE THEME
+═══════════════════════════════════════════════════════
+Theme: Light professional SaaS. Clean, trustworthy, data-dense.
+Think: Notion + Linear + Vercel Light Mode.
+
+Root bg:        #F5F5F5  (chromium grey page base)
+Surface:        #FFFFFF  (card and panel surfaces)
+Elevated:       #F9FAFB  (input fields, table rows)
+Border:         #E5E7EB  (all dividers and card borders)
+Sidebar bg:     #FFFFFF  (left nav)
+
+Accent palette:
+  Primary blue:    #2563EB  — buttons, active states, CTAs
+  Purple (talent): #7C3AED  — TFES scores, candidate badges, skill tags
+  Green (pass):    #16A34A  — hired, paid, verified, success states
+  Amber (pending): #D97706  — in-review, pending payment, warning
+  Red (alert):     #DC2626  — overdue, failed, critical alerts
+  Teal (AI):       #0891B2  — AI match scores, automated actions
+
+Text:
+  Primary:   #111827  (headings, key data)
+  Secondary: #6B7280  (labels, metadata, descriptions)
+  Muted:     #9CA3AF  (timestamps, placeholders)
+  Inverse:   #FFFFFF  (on filled buttons)
+
+Fonts: Inter (body, all UI text) from Google Fonts
+       JetBrains Mono (TFES scores, hashes, amounts, IDs, wallet addresses)
+
+Component rules:
+  Cards: bg white, border 1px #E5E7EB, radius 10px,
+         shadow: 0 1px 3px rgba(0,0,0,0.06)
+         hover: shadow 0 4px 12px rgba(0,0,0,0.08), border #2563EB
+  Badges (pill, 11px uppercase):
+    VERIFIED:   bg #DCFCE7 text #15803D border #86EFAC
+    EXPERT:     bg #EDE9FE text #6D28D9 border #C4B5FD
+    HIRED:      bg #DBEAFE text #1D4ED8 border #93C5FD
+    PENDING:    bg #FEF3C7 text #92400E border #FCD34D
+    ESCROW:     bg #F0F9FF text #0369A1 border #7DD3FC
+    COMPLETED:  bg #DCFCE7 text #15803D border #86EFAC
+    AI MATCH:   bg #F0FFFE text #0E7490 border #67E8F9
+  Buttons primary: bg #2563EB text white radius 8px font-weight 600
+                   hover bg #1D4ED8 shadow rgba(37,99,235,0.25)
+  Buttons ghost:   border 1.5px #E5E7EB text #6B7280
+                   hover border #2563EB text #2563EB
+  All Recharts:    bg transparent grid #F3F4F6 axis #9CA3AF
+  TFES Score:      large monospace, color #7C3AED always
+  Amount fields:   font JetBrains Mono, color #16A34A for payments
+
+═══════════════════════════════════════════════════════
+ROUTES (React Router v6)
+═══════════════════════════════════════════════════════
+/                  → Talent Hub (candidate discovery)
+/candidate/:id     → Candidate Journey (full profile view)
+/pipeline          → Hire Pipeline (project + hiring workflow)
+/project/new       → Post New Project
+/payments          → Pay & Analytics (escrow + spend dashboard)
+/verify/:hash      → Credential Verifier (one-click NFT check)
+
+═══════════════════════════════════════════════════════
+PERSISTENT LAYOUT (all routes)
+═══════════════════════════════════════════════════════
+TOP NAVBAR — sticky white, border-bottom 1px #E5E7EB, shadow-sm:
+  Left:  TalentForge hexagon logo (purple) + "HR Portal"
+         bold #111827 + "by Nexoraai.co" in 11px #9CA3AF
+  Center search: "Search candidates by skill, domain, TFES score..."
+         (icon left, radius 8px, bg #F9FAFB border #E5E7EB)
+  Right: [+ Post Project] blue button + notification bell (3 alerts)
+         + Avatar "RS" (blue circle) + "Rahul S." + "AutoSense Labs"
+
+LEFT SIDEBAR — 240px fixed, white, border-right 1px #E5E7EB:
+  Company card:
+    Logo initials "AL" 40px blue circle
+    "AutoSense Labs" bold + "autosenselabs.com"
+    Plan: "Employer Pro" badge green
+  Navigation (Lucide icons, active = bg #EFF6FF text #2563EB
+              left border 3px #2563EB):
+    🔍 Talent Hub        (candidate discovery)
+    📋 Hire Pipeline     (active projects + hiring stages)
+    💳 Pay & Analytics   (escrow + payments + ROI)
+    ✅ Verify Credentials (NFT badge checker)
+    ─────────────────────────────────
+    ⚙️  Company Settings
+    👥  Team Members
+    📞  Support
+  Bottom spend card:
+    "Monthly Spend" label
+    "₹3,24,000" large blue monospace
+    "vs ₹8.1L industry avg — 60% saved" green sub
+    Thin progress bar blue 40% of budget used
+
+═══════════════════════════════════════════════════════
+SCREEN 1: / — TALENT HUB (GitHub-inspired discovery)
+═══════════════════════════════════════════════════════
+HEADER ROW:
+  "Discover Verified Talent" (28px Inter 700 #111827)
+  Sub: "AI-matched candidates with verified simulation scores.
+        No resumes. No guesswork. Skill-first hiring."
+  Right: [⚡ Run AI Match for Active Project] blue button
+
+FILTER BAR (sticky, white card, border-bottom):
+  Search input: "Search by name, skill, college, city..."
+  Filter pills (click to toggle active = blue bg white text):
+    [All Domains] [ECE] [EEE] [Mechanical] [CS/Data] [Business]
+  Sort dropdown: "Best Match ▾"
+  TFES Range slider: 60 — 100
+  Tier filter: [All] [Explorer] [Apprentice] [Practitioner] [Expert] [Master]
+  Toggle tabs: [Candidates] [Projects Available] (switch content)
+
+AI MATCH BANNER (blue gradient card, appears when project active):
+  bg: linear-gradient(135deg, #EFF6FF, #DBEAFE)
+  border: 1px #93C5FD
+  Left: ⚡ "AI matched 8 candidates to your active project:"
+        "ESP32 IoT Dashboard — Budget ₹22,000"
+  Right: [View Matched Candidates →] blue button
+
+CANDIDATE CARDS GRID (3-column, each card):
+  TOP ROW: Avatar circle (colored initials) + Name + Location chip
+  TFES SCORE: Large "87" purple monospace + "/100" muted
+              + "Expert Tier 🟣" badge purple
+  DOMAIN: "ECE · Embedded Systems" — domain chip blue pastel
+  SIMULATION SCORES (4 mini stat boxes):
+    Avg Score: 89%  |  Sims Run: 23  |  Projects: 14  |  Badges: 8
+  SKILLS TAGS row: ["STM32"] ["FreeRTOS"] ["Keil"] ["C Embedded"]
+                   each: bg #F3F4F6 border #E5E7EB rounded text #374151
+  EARNINGS: "₹1,24,000 earned · 23 projects · 4.9★ rating"
+  NFT VERIFIED strip: "8 blockchain credentials · Polygon PoS ✓" green
+  AI MATCH SCORE (if project active): "AI Match: 94%" teal badge
+  BOTTOM BUTTONS: [View Full Journey →] (outline) + [Invite to Project] (blue)
+
+  Sample 6 candidate cards:
+  1. Arjun K. · Coimbatore — TFES 87 · Expert · ECE/Embedded
+     Skills: STM32, FreeRTOS, Keil, C · ₹1,24,000 earned
+  2. Priya S. · Pune — TFES 82 · Practitioner · CS/Data Science
+     Skills: Python, TensorFlow, SQL · ₹87,500 earned
+  3. Vikram R. · Hyderabad — TFES 79 · Practitioner · Mechanical
+     Skills: SolidWorks, ANSYS, AutoCAD · ₹63,000 earned
+  4. Deepa K. · Chennai — TFES 84 · Expert · EEE/Power Systems
+     Skills: Load Flow, ETAP, Relay Coordination · ₹91,000 earned
+  5. Ravi T. · Coimbatore — TFES 76 · Practitioner · CS
+     Skills: React, Node.js, PostgreSQL · ₹54,000 earned
+  6. Kavya M. · Bangalore — TFES 88 · Expert · Data Science
+     Skills: XGBoost, BERT, MLflow · ₹1,38,000 earned
+
+═══════════════════════════════════════════════════════
+SCREEN 2: /candidate/:id — CANDIDATE JOURNEY
+═══════════════════════════════════════════════════════
+THIS IS THE HERO PAGE — The most detailed screen.
+HR views a candidate's complete Talent Forge journey.
+
+CANDIDATE HEADER CARD (white, shadow-md):
+  Left: Avatar 64px + Full name 22px bold
+        Domain + City + College name
+        "Expert Tier 🟣" badge + "84/100 TFES" green
+        Bio: "47 simulations · 23 projects · 8 NFT badges · ₹1.24L earned"
+  Right: [💬 Message Candidate] ghost + [+ Invite to Project] blue
+         Below: "Last active 2 hours ago" · "Response rate: 94%"
+
+TFES SCORE BREAKDOWN (full-width card):
+  Title: "Talent Forge Employability Score (TFES)"
+  Left: Large SVG arc gauge "87/100" purple fill
+        "+5 this month" green sub
+  Right: 6 mini progress bars:
+    Technical Aptitude    92%  blue bar
+    Domain Knowledge      89%  blue bar
+    Problem Solving       84%  blue bar
+    Communication         78%  blue bar
+    Collaboration         82%  blue bar
+    Consistency           76%  blue bar
+  Far right: Recharts RadarChart 200px showing same 6 dimensions
+             User fill blue · Domain average grey dashed
+
+SIMULATION HISTORY (GitHub commits-style):
+  Title: "Simulation Run History — Verified by CIE Engine"
+  Filter tabs: [All] [ECE] [Embedded] [IoT] [Power]
+
+  Table (cols: Run # | Project | Domain | Score | Key Metric | Date | Chain Status):
+  ✅ run_047 | ESP32 IoT Dashboard    | ECE      | 98/100 | Pass Rate 99% | Jan 2025 | Minted
+  ✅ run_046 | UART STM32 Comm        | Embedded | 94/100 | Timing ✓      | Jan 2025 | Minted
+  ✅ run_044 | ARM Cortex Bare-Metal  | Embedded | 91/100 | GPIO 100%     | Dec 2024 | Minted
+  ⚠️  run_041 | FreeRTOS Task Sched   | RTOS     | 73/100 | Deadlock⚠    | Dec 2024 | Partial
+  ✅ run_039 | Circuit Rectifier FEA  | ECE      | 96/100 | Waveform 96%  | Nov 2024 | Minted
+  Status dots color-coded · Score column: green ≥80, amber 60-79, red <60
+
+SCORE PROGRESSION CHART (Recharts LineChart):
+  Title: "TFES Score Progression — Last 12 Months"
+  X: months · Y: score 0-100
+  Single line blue, filled area under, dot markers on each month
+  Framer Motion animate on mount
+  Data: [62, 65, 69, 71, 74, 76, 79, 81, 83, 84, 85, 87]
+
+NFT CREDENTIAL WALL (3-column grid):
+  Title: "Blockchain-Verified Credentials"
+  Each badge card:
+    Domain emoji + "Credential Name" bold + "Score: 98/100 · Expert"
+    Chain: "Polygon PoS" + Token hash monospace purple
+    Issued date + [🔗 Verify on Chain] link teal
+    ✅ "Verified — CIE Engine Certified" green strip at bottom
+  8 badge cards for Arjun K.:
+    ⚡ IoT Systems Expert      98/100
+    🔧 Embedded C Professional 94/100
+    📡 STM32 Specialist        91/100
+    🤖 FreeRTOS Practitioner   88/100
+    🔌 Circuit Design Pro      96/100
+    📶 ESP32 Advanced          93/100
+    💡 ARM Cortex Developer    89/100
+    ⚙️  Hardware Protocol Expert 87/100
+
+PROJECT HISTORY TABLE:
+  Title: "Completed Projects on Platform"
+  Cols: Project | Company | Duration | Delivered | Rating | Earnings | Status
+  5 rows of completed micro-internship projects
+  Each: 3-14 days, ₹8K-35K range, 4.8-5.0 star ratings
+
+HIRE ACTION PANEL (sticky bottom bar, white, border-top shadow):
+  Left: "Arjun K. · Expert ECE · TFES 87"
+  Center: [Set Project Budget: ₹____] input + [Required Tier: Expert ▾]
+  Right: [💼 Post Project & Invite Arjun →] blue button (large)
+         Sub: "Escrow activated on acceptance · Pay on milestone completion"
+
+═══════════════════════════════════════════════════════
+SCREEN 3: /pipeline — HIRE PIPELINE (Vercel-inspired)
+═══════════════════════════════════════════════════════
+CONCEPT: Every project is a deployment. Candidates move through
+hiring stages like a CI/CD pipeline.
+
+PIPELINE STAGES MAP (horizontal, connected, like Vercel status):
+  [Posted] → [AI Matched] → [Invites Sent] →
+  [Applications] → [In Review] → [Hired] → [Working] → [Completed]
+  Each stage: pill with count badge + status color
+
+ACTIVE PROJECTS TABLE (Vercel deployment list style):
+  Columns: ● Status | Project Title | Budget | Candidates | Stage | Days Left | Action
+  Rows:
+  ● WORKING   ESP32 IoT Dashboard        ₹22,000  8 apps  Working     5 days  [Manage]
+  ● REVIEW    Firmware Sensor Array      ₹35,000  5 apps  In Review   3 days  [Review]
+  ● HIRING    Python Data Pipeline       ₹28,000  12 apps Invited     7 days  [View]
+  ● POSTED    CAD Gear Assembly          ₹18,000  0 apps  Posted      12 days [Boost]
+  ● COMPLETE  React Dashboard HR         ₹32,000  —       Complete    Done    [Pay Now]
+  Status dots: blue=working, amber=review, purple=hiring, grey=posted, green=complete
+
+KANBAN VIEW TOGGLE (button: [Table ▾] [Kanban]):
+  5 columns: Posted | AI Matched | In Review | Working | Complete
+  Drag-and-drop styled cards in each column
+  Each card: project name + budget chip + candidate count + days
+
+CANDIDATE APPLICATIONS PANEL (when row clicked, side panel slides in):
+  Title: "Applications — ESP32 IoT Dashboard"
+  List of 8 applicants, each row:
+    Avatar + Name + TFES score badge + AI Match% teal chip
+    Domain tag + "View Journey →" link + [Accept] green [Decline] ghost
+
+POST NEW PROJECT FORM (/project/new):
+  Section 1 — Project Details:
+    Title input + Description textarea
+    Domain select: [ECE ▾] + Difficulty: [Intermediate ▾]
+    Duration: [10 days] + Required Tier: [Practitioner+ ▾]
+  Section 2 — Budget & Escrow:
+    Budget input: ₹ [_______] (range helper: ₹5K–₹5L)
+    Escrow toggle: ✅ Escrow protected (recommended)
+    Pay model: ● Milestone-based ○ On completion
+  Section 3 — AI Matching Preferences:
+    Min TFES score slider: 75
+    Location preference: [All India] [Tamil Nadu only] [Remote only]
+    Top N candidates: [Auto (5-10)] [5] [10]
+  [Preview AI Matches →] teal button
+  [Post & Activate Escrow →] blue button (large)
+
+═══════════════════════════════════════════════════════
+SCREEN 4: /payments — PAY & ANALYTICS (Cloudflare-style)
+═══════════════════════════════════════════════════════
+CONCEPT: Cloudflare analytics but for hiring spend, ROI, escrow,
+and milestone-based candidate performance payments.
+
+OVERVIEW METRICS ROW (4 cards):
+  Card 1: "₹3,24,000" blue — Total Platform Spend
+           "vs ₹8.1L industry avg" green sub "60% savings"
+  Card 2: "18" green — Projects Completed
+           "Zero failed deliveries" sub
+  Card 3: "4.8★" amber — Avg Candidate Rating
+           "Across 47 hire events"
+  Card 4: "48 hrs" blue — Avg Time to Match
+           "vs 30-60 days traditional" green
+
+SPEND ANALYTICS CHART (Recharts AreaChart, Cloudflare-style):
+  Title: "Monthly Spend vs Industry Average"
+  Two series:
+    Platform spend (blue filled area): 18K,22K,28K,35K,42K,38K,48K,52K,44K,58K,62K,55K
+    Industry avg (grey dashed): 65K,68K,72K,75K,80K,78K,82K,85K,80K,88K,90K,85K
+  ReferenceLine: "Savings Zone" green fill between the two lines
+  X: months Jan-Dec · Y: ₹ amounts
+  Toggle: 6M | 12M | All Time
+
+ROI DASHBOARD (3-col metrics):
+  Left card — Cost Per Hire:
+    "₹18,000" large blue vs "₹40,000 traditional" muted strikethrough
+    Bar: "55% cost reduction" green filled bar
+  Center card — Quality Score:
+    "4.8 / 5.0" amber star rating average
+    "Zero bad hires in last 18 projects" green
+  Right card — Time to Productivity:
+    "3 days avg" (candidate onboarding)
+    "vs 30 days traditional" muted
+
+ESCROW WALLET (white card, prominent):
+  Title: "Escrow Wallet — Active Holds"
+  Balance: "₹85,000" blue large + "in active escrow" sub
+  Table of escrow holds:
+  Cols: Project | Candidate | Amount | Stage | Release Trigger | Action
+
+  ✅ ESP32 IoT Dashboard    Arjun K.   ₹22,000  Milestone 2/3   Delivery review  [Review & Release]
+  ⏳ Firmware Sensor Array  Priya S.   ₹35,000  Milestone 1/3   In progress      [View Progress]
+  🔒 Data Pipeline          Vikram R.  ₹28,000  Not started     Awaiting start   [Cancel]
+
+  [Release Milestone Payment →] green button (per row)
+  "Payments processed in 24–48 hours via Razorpay · UPI / NEFT"
+
+MILESTONE PAYMENT MODAL (on [Release] click):
+  "Release Payment — Milestone 2 of 3"
+  Project: ESP32 IoT Dashboard · Candidate: Arjun K.
+  Amount: ₹7,333 (1/3 of ₹22,000)
+  Deliverable verified: ✅ Auto-verified by CIE Engine
+                        ✅ AI quality score: 94/100
+                        ✅ Peer review: 4.9/5
+  [Confirm Release ₹7,333 →] green button
+  [Request Revision] ghost button
+  "Funds reach candidate wallet in 24 hours"
+
+PAYMENT HISTORY TABLE:
+  Cols: Date | Project | Candidate | Amount | Type | Status | Receipt
+  10 rows of past payments in chronological order
+  Each: green "Completed" badge + "View Receipt" link
+
+HIRE QUALITY METRICS (bottom, 2-col):
+  Left — Recharts RadarChart:
+    Title: "Candidate Quality by Domain"
+    6 axes: ECE | EEE | Mech | CS | DS | Business
+    Our hires vs platform average (blue vs grey)
+  Right — Recharts BarChart:
+    Title: "Projects by Outcome"
+    Bars: On Time | Early | Late (green, blue, amber)
+    Data: 14, 3, 1 (out of 18 projects)
+
+═══════════════════════════════════════════════════════
+SCREEN 5: /verify/:hash — CREDENTIAL VERIFIER
+═══════════════════════════════════════════════════════
+CONCEPT: One-click employer verification of any candidate's NFT
+credential. Paste a wallet hash or scan QR — see instant proof.
+
+VERIFIER INPUT CARD (centered, max-width 600px):
+  Title: "Verify Candidate Credential"
+  Sub: "Enter a credential hash or wallet address to instantly
+        verify any Talent Forge NFT badge"
+  Large input: "0x9f3a...d21c or talent-forge.io/verify/..."
+  [🔍 Verify Credential] blue button (large, full-width)
+
+RESULT CARD (appears after verification, animated in):
+  ✅ CREDENTIAL VERIFIED — bg #DCFCE7 border #86EFAC green glow
+  Candidate: "Arjun Kumar · ECE Expert · Coimbatore"
+  Credential: "⚡ IoT Systems Expert · Score: 98/100"
+  Issued: "18 Jan 2025 · Talent Forge CIE Engine v2.0"
+  Chain: "Polygon PoS · Block: 47,821,093"
+  Token: "0x9f3a...d21c" monospace purple
+  CIE Certified: "Auto-graded · No manual override · Tamper-proof"
+  [View Full Candidate Profile →] blue button
+  [+ Invite to Project →] green button
+
+INVALID STATE (red):
+  ❌ CREDENTIAL NOT FOUND or ⚠️ CREDENTIAL REVOKED
+  Clear error messaging + support link
+
+═══════════════════════════════════════════════════════
+MOCK DATA (src/data/mockData.ts)
+═══════════════════════════════════════════════════════
+export const company = {
+  name: "AutoSense Labs", initials: "AL", plan: "Employer Pro",
+  website: "autosenselabs.com", spend: "₹3,24,000",
+  projectsCompleted: 18, avgRating: 4.8, totalHires: 47
+}
+
+export const candidates = [
+  { id:"arjun-k", name:"Arjun Kumar", initials:"AK", color:"blue",
+    city:"Coimbatore", college:"PSG Tech", domain:"ECE · Embedded",
+    tier:"Expert", tfes:87, simulations:47, projects:23, badges:8,
+    earned:"₹1,24,000", rating:4.9, aiMatch:94,
+    skills:["STM32","FreeRTOS","Keil","C Embedded","ESP32","ARM"],
+    scores:{ technical:92, domain:89, problem:84, comms:78, collab:82, consistency:76 },
+    progressionData:[62,65,69,71,74,76,79,81,83,84,85,87],
+    badges:[
+      {emoji:"⚡",name:"IoT Systems Expert",score:98,hash:"0x9f3a...d21c"},
+      {emoji:"🔧",name:"Embedded C Professional",score:94,hash:"0x4b2e...f87a"},
+      {emoji:"📡",name:"STM32 Specialist",score:91,hash:"0x7c1d...b93f"},
+      {emoji:"🤖",name:"FreeRTOS Practitioner",score:88,hash:"0x2a8f...c14e"},
+      {emoji:"🔌",name:"Circuit Design Pro",score:96,hash:"0x6e3b...a29d"},
+      {emoji:"📶",name:"ESP32 Advanced",score:93,hash:"0x1f9c...d78b"},
+      {emoji:"💡",name:"ARM Cortex Developer",score:89,hash:"0x8d4f...e32c"},
+      {emoji:"⚙️",name:"Hardware Protocol Expert",score:87,hash:"0x3a7b...f91e"}
+    ],
+    simRuns:[
+      {id:"run_047",project:"ESP32 IoT Dashboard",domain:"ECE",score:98,
+       metric:"Pass Rate 99%",date:"Jan 2025",status:"minted"},
+      {id:"run_046",project:"UART STM32 Comm",domain:"Embedded",score:94,
+       metric:"Timing ✓",date:"Jan 2025",status:"minted"},
+      {id:"run_044",project:"ARM Cortex Bare-Metal",domain:"Embedded",score:91,
+       metric:"GPIO 100%",date:"Dec 2024",status:"minted"},
+      {id:"run_041",project:"FreeRTOS Task Scheduler",domain:"RTOS",score:73,
+       metric:"Deadlock ⚠",date:"Dec 2024",status:"partial"},
+      {id:"run_039",project:"Circuit Rectifier FEA",domain:"ECE",score:96,
+       metric:"Waveform 96%",date:"Nov 2024",status:"minted"}
+    ]
+  },
+  { id:"priya-s", name:"Priya Sharma", initials:"PS", color:"purple",
+    city:"Pune", college:"MIT Pune", domain:"CS · Data Science",
+    tier:"Practitioner", tfes:82, simulations:31, projects:17, badges:6,
+    earned:"₹87,500", rating:4.8, aiMatch:81,
+    skills:["Python","TensorFlow","SQL","Pandas","XGBoost","Sklearn"],
+    scores:{ technical:85, domain:88, problem:80, comms:82, collab:79, consistency:74 }
+  },
+  { id:"vikram-r", name:"Vikram Reddy", initials:"VR", color:"green",
+    city:"Hyderabad", college:"JNTU Hyderabad", domain:"Mechanical",
+    tier:"Practitioner", tfes:79, simulations:24, projects:11, badges:5,
+    earned:"₹63,000", rating:4.7, aiMatch:72,
+    skills:["SolidWorks","ANSYS","AutoCAD","CATIA","FEA"],
+    scores:{ technical:82, domain:80, problem:76, comms:74, collab:81, consistency:78 }
+  },
+  { id:"deepa-k", name:"Deepa Kumar", initials:"DK", color:"amber",
+    city:"Chennai", college:"Anna University", domain:"EEE · Power Systems",
+    tier:"Expert", tfes:84, simulations:38, projects:19, badges:7,
+    earned:"₹91,000", rating:4.9, aiMatch:88,
+    skills:["Load Flow","ETAP","Relay Coordination","SCADA","PLC"],
+    scores:{ technical:88, domain:86, problem:83, comms:79, collab:85, consistency:80 }
+  }
+]
+
+export const activeProjects = [
+  { id:"proj_001", title:"ESP32 IoT Dashboard for Factory Floor",
+    budget:22000, applicants:8, stage:"working", daysLeft:5,
+    requiredTier:"Practitioner", domain:"ECE",
+    escrow:{ amount:22000, milestone:2, of:3, released:14667, held:7333 }},
+  { id:"proj_002", title:"Firmware Sensor Array — STM32",
+    budget:35000, applicants:5, stage:"review", daysLeft:3,
+    requiredTier:"Expert", domain:"Embedded",
+    escrow:{ amount:35000, milestone:1, of:3, released:0, held:35000 }},
+  { id:"proj_003", title:"Python ETL Data Pipeline",
+    budget:28000, applicants:12, stage:"hiring", daysLeft:7,
+    requiredTier:"Practitioner", domain:"CS"},
+  { id:"proj_004", title:"CAD Gear Assembly SolidWorks",
+    budget:18000, applicants:0, stage:"posted", daysLeft:12,
+    requiredTier:"Apprentice", domain:"Mechanical"},
+  { id:"proj_005", title:"React Admin Dashboard HR Analytics",
+    budget:32000, applicants:9, stage:"complete", daysLeft:0,
+    requiredTier:"Practitioner", domain:"CS",
+    deliveredOn:"2 Jan 2025", rating:4.9}
+]
+
+export const paymentHistory = [
+  {date:"14 Jan",project:"ESP32 IoT Dashboard",candidate:"Arjun K.",
+   amount:7333, type:"Milestone 2/3",status:"completed",hash:"pay_0x4f..."},
+  {date:"08 Jan",project:"ESP32 IoT Dashboard",candidate:"Arjun K.",
+   amount:7334, type:"Milestone 1/3",status:"completed",hash:"pay_0x2a..."},
+  {date:"02 Jan",project:"React HR Dashboard",candidate:"Ravi T.",
+   amount:32000, type:"Full Payment",status:"completed",hash:"pay_0x7c..."},
+  {date:"28 Dec",project:"Circuit FEA Analysis",candidate:"Arjun K.",
+   amount:18500, type:"Full Payment",status:"completed",hash:"pay_0x9d..."},
+  {date:"20 Dec",project:"Python ML Pipeline",candidate:"Priya S.",
+   amount:24000, type:"Full Payment",status:"completed",hash:"pay_0x1f..."}
+]
+
+export const spendData = [
+  {month:"Jan",spend:18000,industry:65000},
+  {month:"Feb",spend:22000,industry:68000},
+  {month:"Mar",spend:28000,industry:72000},
+  {month:"Apr",spend:35000,industry:75000},
+  {month:"May",spend:42000,industry:80000},
+  {month:"Jun",spend:38000,industry:78000},
+  {month:"Jul",spend:48000,industry:82000},
+  {month:"Aug",spend:52000,industry:85000},
+  {month:"Sep",spend:44000,industry:80000},
+  {month:"Oct",spend:58000,industry:88000},
+  {month:"Nov",spend:62000,industry:90000},
+  {month:"Dec",spend:55000,industry:85000}
+]
+
+═══════════════════════════════════════════════════════
+COMPONENT ARCHITECTURE (src/components/)
+═══════════════════════════════════════════════════════
+ui/
+  Badge.tsx          — verified/expert/hired/pending/escrow status pills
+  Button.tsx         — primary/ghost/danger/icon variants
+  Card.tsx           — white surface with hover glow
+  ScoreGauge.tsx     — SVG arc gauge for TFES score (purple fill)
+  ProgressBar.tsx    — Framer Motion animated skill bars
+  StatusDot.tsx      — colored 8px indicator dot
+  StatCard.tsx       — metric card with trend indicator
+
+layout/
+  Navbar.tsx         — sticky top bar
+  Sidebar.tsx        — 240px company nav
+  Layout.tsx         — wrapper with navbar + sidebar
+
+talent/
+  CandidateCard.tsx  — discovery card (3-col grid)
+  FilterBar.tsx      — search + domain + tier + TFES filters
+  AIMatchBanner.tsx  — project-match notification bar
+
+candidate-profile/
+  TFESGauge.tsx      — large arc gauge + breakdown bars
+  ScoreRadar.tsx     — Recharts radar 6-dim
+  ProgressionChart.tsx — line chart score over time
+  SimRunsTable.tsx   — simulation history table
+  BadgeWall.tsx      — NFT credential card grid
+  HireActionBar.tsx  — sticky bottom CTA strip
+
+pipeline/
+  PipelineStages.tsx — horizontal stage pills with counts
+  ProjectTable.tsx   — Vercel-style deployment list
+  KanbanView.tsx     — drag-drop stage columns
+  ApplicationsList.tsx — candidate applications side panel
+  PostProjectForm.tsx — new project multi-step form
+
+payments/
+  SpendChart.tsx     — AreaChart spend vs industry
+  ROICards.tsx       — cost/quality/speed metrics
+  EscrowWallet.tsx   — escrow holds table
+  MilestoneModal.tsx — release payment dialog
+  PaymentHistory.tsx — transaction table
+
+verify/
+  VerifierInput.tsx  — hash input card
+  VerifiedResult.tsx — green verified / red invalid card
+
+═══════════════════════════════════════════════════════
+CRITICAL INTERACTIONS
+═══════════════════════════════════════════════════════
+1. TFES SCORE GAUGE:
+   SVG arc, fill purple proportional to score/100
+   Number counts up from 0 → actual score on page load
+   Framer Motion animate via useInView
+
+2. FILTER SYSTEM (client-side, no API):
+   All 6 candidate cards start visible
+   Domain pill click → filter cards by domain
+   TFES slider → filter by min score
+   Tier buttons → filter by tier
+   All filters composable (AND logic)
+   Smooth Framer Motion fade/scale on card hide/show
+
+3. CANDIDATE JOURNEY PAGE:
+   Score progression line chart animates on load
+   Badge cards reveal with stagger (Framer Motion)
+   Simulation table loads with fade-in rows
+   Hire action bar slides up from bottom
+
+4. MILESTONE RELEASE MODAL:
+   [Release] button → modal slides up
+   Confirm → success toast + row updates to "Completed" green
+   Amount updates in wallet balance instantly (optimistic UI)
+
+5. CREDENTIAL VERIFIER:
+   Input + button → fake 1.2s "Verifying..." loading spinner
+   Then reveal result card with Framer Motion scale-in
+   If hash matches mockData → green VERIFIED card
+   Any other input → red NOT FOUND card
+
+6. PROJECT PIPELINE:
+   Stage pills show live counts from mock data
+   Clicking row → right side-panel slides in (ApplicationsList)
+   [Accept] candidate → status updates in table + confetti toast
+
+7. ALL CHARTS: Recharts with light theme
+   Grid: #F3F4F6 · Axis: #9CA3AF · Tooltips: white card shadow
+
+8. All buttons show React Hot Toast on destructive/payment actions
+
+═══════════════════════════════════════════════════════
+INSTALL COMMANDS (run in Replit shell first)
+═══════════════════════════════════════════════════════
+npm create vite@latest talentforge-hr -- --template react-ts
+cd talentforge-hr
+npm install react-router-dom recharts framer-motion
+npm install lucide-react react-hot-toast
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+
+tailwind.config.js → content: ["./src/**/*.{ts,tsx}"]
+index.css:
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  @tailwind base; @tailwind components; @tailwind utilities;
+
+═══════════════════════════════════════════════════════
+FINAL RULES
+═══════════════════════════════════════════════════════
+1. LIGHT THEME — #F5F5F5 page base, white cards, NO dark mode
+2. Inter for all UI text · JetBrains Mono for all amounts,
+   scores, hashes, wallet addresses, token IDs
+3. /candidate/:id is the HERO PAGE — spend 35% of effort here.
+   The TFES gauge, simulation history, and NFT wall define it.
+4. TFES score always in #7C3AED (purple) regardless of screen
+5. All payment amounts always in JetBrains Mono #16A34A
+6. Filter system in Talent Hub MUST work client-side instantly
+7. Escrow table MUST show hold amounts + release buttons
+8. Credential verifier MUST show animated loading + result reveal
+9. Portfolio page (/candidate/:id) is shareable — no login wall
+10. All Recharts: transparent bg, light grid, hover tooltips
+11. Mobile: sidebar → drawer on < 768px. Cards → 1-col stack
+12. TypeScript strict mode. All components typed.
+13. Framer Motion: page transitions opacity 0→1 + y:20→0
+14. React Hot Toast on all payment/hire confirmations:
+    "💳 Payment of ₹7,333 released to Arjun K.'s wallet!"
+
+Platform:    TalentForge HR Portal — by Nexoraai.co
+Audience:    HR Managers, Talent Acquisition Teams, CTOs
+Tagline:     "Hire on skill. Pay on proof."
+Primary CTA: "Invite to Project"
+Brand blue:  #2563EB | Talent purple: #7C3AED
