@@ -194,6 +194,134 @@ export const paymentHistory = [
   { id: 10, date: "25 Nov", project: "Node.js API", candidate: "Ravi T.", amount: 22000, type: "Full Payment", status: "Completed" }
 ];
 
+export type ChatMessage = {
+  id: string;
+  senderId: "hr" | "candidate";
+  senderName: string;
+  content: string;
+  timestamp: string;
+  type: "message" | "invitation" | "system";
+};
+
+export type MessageThread = {
+  id: string;
+  candidateId: string;
+  candidateName: string;
+  candidateAvatar: string;
+  candidateTier: string;
+  candidateDomain: string;
+  candidateTfes: number;
+  projectName: string;
+  unread: number;
+  lastMessage: string;
+  lastTime: string;
+  status: "active" | "accepted" | "pending" | "declined";
+  messages: ChatMessage[];
+};
+
+export const mockThreads: MessageThread[] = [
+  {
+    id: "thread-1",
+    candidateId: "arjun-k",
+    candidateName: "Arjun Kumar",
+    candidateAvatar: "AK",
+    candidateTier: "Expert",
+    candidateDomain: "ECE",
+    candidateTfes: 87,
+    projectName: "ESP32 IoT Dashboard",
+    unread: 2,
+    lastMessage: "I can start as early as Monday. Should I begin with the sensor calibration module?",
+    lastTime: "10 min ago",
+    status: "active",
+    messages: [
+      { id: "m1", senderId: "hr", senderName: "Rahul S.", content: "Hi Arjun, we reviewed your TFES profile and think you'd be a great fit for our ESP32 IoT Dashboard project. Your STM32 and FreeRTOS scores are exactly what we need.", timestamp: "14 Jan, 9:00 AM", type: "invitation" },
+      { id: "m2", senderId: "candidate", senderName: "Arjun Kumar", content: "Thank you for reaching out! I've worked on similar factory-floor IoT systems before. Could you share more details about the sensor stack and connectivity requirements?", timestamp: "14 Jan, 9:45 AM", type: "message" },
+      { id: "m3", senderId: "hr", senderName: "Rahul S.", content: "Sure — it's 12x DHT22 + 4x load cells, ESP32 with MQTT to AWS IoT Core, and a React dashboard. Budget is ₹22,000 over 14 days. Does that work?", timestamp: "14 Jan, 10:15 AM", type: "message" },
+      { id: "m4", senderId: "candidate", senderName: "Arjun Kumar", content: "That sounds perfect. I've done MQTT + AWS IoT Core on two prior projects. I'm comfortable with the ESP32's dual-core for handling sensor polling separately from MQTT. I'm in!", timestamp: "14 Jan, 11:00 AM", type: "message" },
+      { id: "m5", senderId: "hr", senderName: "Rahul S.", content: "Fantastic! We've activated escrow for ₹22,000. Milestone 1 (sensor data pipeline) releases ₹7,333 upon delivery. Kick-off doc is on the way.", timestamp: "14 Jan, 11:30 AM", type: "system" },
+      { id: "m6", senderId: "candidate", senderName: "Arjun Kumar", content: "Received the kick-off doc. Everything looks clear. I can start as early as Monday. Should I begin with the sensor calibration module?", timestamp: "15 Jan, 8:50 AM", type: "message" },
+    ]
+  },
+  {
+    id: "thread-2",
+    candidateId: "kavya-m",
+    candidateName: "Kavya Menon",
+    candidateAvatar: "KM",
+    candidateTier: "Expert",
+    candidateDomain: "Data Science",
+    candidateTfes: 88,
+    projectName: "ML Anomaly Detection",
+    unread: 0,
+    lastMessage: "The model achieved 97.2% precision on the test set. Pushing final code to the repo now.",
+    lastTime: "2 hrs ago",
+    status: "active",
+    messages: [
+      { id: "m1", senderId: "hr", senderName: "Rahul S.", content: "Hi Kavya! Your XGBoost and BERT scores put you at the top of our AI match for an anomaly detection project. It's a 10-day engagement, ₹28,000. Interested?", timestamp: "10 Jan, 3:00 PM", type: "invitation" },
+      { id: "m2", senderId: "candidate", senderName: "Kavya Menon", content: "Absolutely. Anomaly detection is my core specialty — I've built systems for manufacturing defect detection and financial fraud. What's the data source?", timestamp: "10 Jan, 3:30 PM", type: "message" },
+      { id: "m3", senderId: "hr", senderName: "Rahul S.", content: "Vibration sensor logs from CNC machines. ~50GB CSV, time-series, labeled anomaly events. The goal is real-time inference at <100ms latency.", timestamp: "10 Jan, 4:00 PM", type: "message" },
+      { id: "m4", senderId: "candidate", senderName: "Kavya Menon", content: "I'd recommend an Isolation Forest baseline + LSTM autoencoder for the latency constraint. Can confirm <80ms on similar datasets. Let's do it.", timestamp: "10 Jan, 4:20 PM", type: "message" },
+      { id: "m5", senderId: "candidate", senderName: "Kavya Menon", content: "The model achieved 97.2% precision on the test set. Pushing final code to the repo now.", timestamp: "15 Jan, 1:00 PM", type: "message" },
+    ]
+  },
+  {
+    id: "thread-3",
+    candidateId: "deepa-k",
+    candidateName: "Deepa Kumar",
+    candidateAvatar: "DK",
+    candidateTier: "Expert",
+    candidateDomain: "EEE",
+    candidateTfes: 84,
+    projectName: "Load Flow Analysis",
+    unread: 1,
+    lastMessage: "Could you share the single-line diagram and protection relay specs?",
+    lastTime: "Yesterday",
+    status: "pending",
+    messages: [
+      { id: "m1", senderId: "hr", senderName: "Rahul S.", content: "Hello Deepa, we have a load flow and relay coordination project for a 33kV substation. 7-day timeline, ₹26,000. Your ETAP score of 89% is a perfect match.", timestamp: "13 Jan, 2:00 PM", type: "invitation" },
+      { id: "m2", senderId: "candidate", senderName: "Deepa Kumar", content: "This is right in my wheelhouse! I've completed relay coordination studies for 4 substations. Could you share the single-line diagram and protection relay specs?", timestamp: "14 Jan, 9:00 AM", type: "message" },
+    ]
+  },
+  {
+    id: "thread-4",
+    candidateId: "priya-s",
+    candidateName: "Priya Sharma",
+    candidateAvatar: "PS",
+    candidateTier: "Practitioner",
+    candidateDomain: "CS/Data",
+    candidateTfes: 82,
+    projectName: "Python ETL Pipeline",
+    unread: 0,
+    lastMessage: "Great working with you! The pipeline is handling 2M records/day without issues.",
+    lastTime: "3 days ago",
+    status: "accepted",
+    messages: [
+      { id: "m1", senderId: "hr", senderName: "Rahul S.", content: "Hi Priya, we need a Python ETL pipeline to move data from 3 PostgreSQL sources into a Snowflake warehouse. 10-day project, ₹24,000.", timestamp: "5 Jan, 11:00 AM", type: "invitation" },
+      { id: "m2", senderId: "candidate", senderName: "Priya Sharma", content: "Love this kind of project. Have you considered Apache Airflow for orchestration? I can set up DAGs with retry logic and Slack alerts for failures.", timestamp: "5 Jan, 12:30 PM", type: "message" },
+      { id: "m3", senderId: "hr", senderName: "Rahul S.", content: "Airflow sounds great — go for it! Budget approved.", timestamp: "5 Jan, 1:00 PM", type: "message" },
+      { id: "m4", senderId: "candidate", senderName: "Priya Sharma", content: "Great working with you! The pipeline is handling 2M records/day without issues.", timestamp: "12 Jan, 4:00 PM", type: "message" },
+    ]
+  },
+  {
+    id: "thread-5",
+    candidateId: "vikram-r",
+    candidateName: "Vikram Reddy",
+    candidateAvatar: "VR",
+    candidateTier: "Practitioner",
+    candidateDomain: "Mechanical",
+    candidateTfes: 79,
+    projectName: "CAD Gear Assembly",
+    unread: 0,
+    lastMessage: "We'll review your proposal and get back to you shortly.",
+    lastTime: "4 days ago",
+    status: "pending",
+    messages: [
+      { id: "m1", senderId: "hr", senderName: "Rahul S.", content: "Hi Vikram, we have a SolidWorks gear assembly and FEA validation project. 12 days, ₹18,000. Your CAD scores look solid.", timestamp: "11 Jan, 10:00 AM", type: "invitation" },
+      { id: "m2", senderId: "candidate", senderName: "Vikram Reddy", content: "Thanks! I've done gear train assemblies and fatigue analysis in ANSYS. I can also provide GD&T documentation. Happy to share a sample from a previous project.", timestamp: "11 Jan, 11:30 AM", type: "message" },
+      { id: "m3", senderId: "hr", senderName: "Rahul S.", content: "We'll review your proposal and get back to you shortly.", timestamp: "11 Jan, 12:00 PM", type: "message" },
+    ]
+  }
+];
+
 export const spendChartData = [
   { month: "Jan", spend: 18000, industry: 65000 },
   { month: "Feb", spend: 22000, industry: 68000 },

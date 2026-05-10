@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { Link } from "wouter";
-import { CheckCircle2, Award, FileText, Zap } from "lucide-react";
+import { Link, useLocation } from "wouter";
+import { CheckCircle2, Award, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function CandidateCard({ candidate }: { candidate: any }) {
@@ -86,9 +86,11 @@ export function CandidateCard({ candidate }: { candidate: any }) {
       </div>
       <div className="p-4 bg-gray-50/80 border-t border-border flex gap-3">
         <Link href={`/candidate/${candidate.id}`} className="flex-1">
-          <Button variant="outline" className="w-full bg-white font-semibold">View Journey</Button>
+          <Button variant="outline" className="w-full bg-white font-semibold" data-testid={`button-view-journey-${candidate.id}`}>View Journey</Button>
         </Link>
-        <Button className="flex-1 font-semibold shadow-sm">Invite to Project</Button>
+        <Link href={`/messages?compose=${candidate.id}`} className="flex-1">
+          <Button className="w-full font-semibold shadow-sm" data-testid={`button-invite-${candidate.id}`}>Invite to Project</Button>
+        </Link>
       </div>
     </motion.div>
   );

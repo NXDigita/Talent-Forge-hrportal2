@@ -1,12 +1,16 @@
 import { Link, useLocation } from "wouter";
-import { Hexagon, Users, LayoutList, CreditCard, ShieldCheck, Headphones, Building2 } from "lucide-react";
+import { Hexagon, Users, LayoutList, CreditCard, ShieldCheck, Headphones, Building2, MessageSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { mockThreads } from "@/data/mockData";
+
+const totalUnread = mockThreads.reduce((s, t) => s + t.unread, 0);
 
 const NAV_ITEMS = [
   { label: "Talent Hub", icon: Users, href: "/" },
   { label: "Hire Pipeline", icon: LayoutList, href: "/pipeline" },
+  { label: "Messages", icon: MessageSquare, href: "/messages", badge: totalUnread },
   { label: "Pay & Analytics", icon: CreditCard, href: "/payments" },
-  { label: "Verify Credentials", icon: ShieldCheck, href: "/verify/0x9f3a" }
+  { label: "Verify Credentials", icon: ShieldCheck, href: "/verify/0x9f3a" },
 ];
 
 const SETTINGS_ITEMS = [
@@ -60,8 +64,13 @@ export function Sidebar() {
                   )}
                 >
                   {isActive && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-primary rounded-r-full" />}
-                  <item.icon className={cn("w-4 h-4", isActive ? "text-primary" : "text-muted-foreground")} />
-                  {item.label}
+                  <item.icon className={cn("w-4 h-4 shrink-0", isActive ? "text-primary" : "text-muted-foreground")} />
+                  <span className="flex-1">{item.label}</span>
+                  {"badge" in item && (item as any).badge > 0 && (
+                    <span className="flex items-center justify-center w-5 h-5 rounded-full bg-primary text-white text-[10px] font-bold">
+                      {(item as any).badge}
+                    </span>
+                  )}
                 </button>
               </Link>
             );

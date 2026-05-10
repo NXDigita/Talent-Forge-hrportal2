@@ -11,6 +11,7 @@ import HirePipeline from "@/pages/HirePipeline";
 import PayAnalytics from "@/pages/PayAnalytics";
 import CredentialVerifier from "@/pages/CredentialVerifier";
 import PostProject from "@/pages/PostProject";
+import MessagesInbox from "@/pages/MessagesInbox";
 import { Layout } from "@/components/layout/Layout";
 
 const queryClient = new QueryClient();
@@ -25,6 +26,7 @@ function Router() {
         <Route path="/project/new" component={PostProject} />
         <Route path="/payments" component={PayAnalytics} />
         <Route path="/verify/:hash" component={CredentialVerifier} />
+        <Route path="/messages" component={MessagesInbox} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
