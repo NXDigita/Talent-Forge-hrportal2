@@ -13,8 +13,10 @@ import CredentialVerifier from "@/pages/CredentialVerifier";
 import PostProject from "@/pages/PostProject";
 import MessagesInbox from "@/pages/MessagesInbox";
 import ComparePage from "@/pages/ComparePage";
+import ShortlistsPage from "@/pages/ShortlistsPage";
 import { Layout } from "@/components/layout/Layout";
 import { CompareProvider } from "@/context/CompareContext";
+import { ShortlistProvider } from "@/context/ShortlistContext";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +32,7 @@ function Router() {
         <Route path="/verify/:hash" component={CredentialVerifier} />
         <Route path="/messages" component={MessagesInbox} />
         <Route path="/compare" component={ComparePage} />
+        <Route path="/shortlists" component={ShortlistsPage} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
@@ -40,13 +43,15 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <CompareProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-            <Router />
-          </WouterRouter>
-          <RadixToaster />
-          <HotToaster position="bottom-right" />
-        </CompareProvider>
+        <ShortlistProvider>
+          <CompareProvider>
+            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <Router />
+            </WouterRouter>
+            <RadixToaster />
+            <HotToaster position="bottom-right" />
+          </CompareProvider>
+        </ShortlistProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );
