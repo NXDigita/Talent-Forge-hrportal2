@@ -6,6 +6,7 @@ import {
 import { mockCandidates, funnelTrendData, hiredCandidates } from "@/data/mockData";
 import { useActivity } from "@/context/ActivityContext";
 import { useShortlist } from "@/context/ShortlistContext";
+import { OpportunitiesPanel } from "@/components/talent/OpportunitiesPanel";
 import { TrendingUp, Users, Eye, Send, Bookmark, CheckCircle2, Clock } from "lucide-react";
 
 const DOMAIN_COLORS = ["#2563EB", "#7C3AED", "#0891B2", "#16A34A", "#D97706", "#E11D48"];
@@ -71,6 +72,8 @@ export default function HiringFunnel() {
           </p>
         </div>
       </div>
+
+      <OpportunitiesPanel />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 bg-white border border-border rounded-xl p-6 shadow-sm">
