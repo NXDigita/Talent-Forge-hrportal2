@@ -7,6 +7,8 @@ import { ScoreGauge } from "@/components/ui/ScoreGauge";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Area, AreaChart, CartesianGrid, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from "recharts";
 import toast from "react-hot-toast";
+import { LiveViewerCount } from "@/components/talent/LiveViewerCount";
+import { LiveSignalDot } from "@/components/talent/LiveSignal";
 
 export default function CandidateJourney() {
   const { id } = useParams();
@@ -48,10 +50,18 @@ export default function CandidateJourney() {
                 <span className="text-gray-300">•</span>
                 <span className="font-mono text-green-600 font-bold tracking-tight">₹{(candidate.earned/100000).toFixed(2)}L earned</span>
               </div>
+              {(candidate as any).liveSignal && (
+                <LiveSignalDot
+                  type={(candidate as any).liveSignal.type}
+                  label={(candidate as any).liveSignal.label}
+                  className="mt-2"
+                />
+              )}
             </div>
           </div>
 
           <div className="flex flex-col items-end gap-3 w-full md:w-auto z-10">
+            <LiveViewerCount candidateId={candidate.id} />
             <div className="flex w-full md:w-auto gap-2">
               <Button variant="outline" className="flex-1 md:flex-none font-semibold">
                 <MessageSquare className="w-4 h-4 mr-2" /> Message
