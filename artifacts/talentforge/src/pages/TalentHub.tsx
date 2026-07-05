@@ -7,6 +7,7 @@ import { CandidateFeedCard } from "@/components/talent/CandidateFeedCard";
 import { LiveActivityTicker } from "@/components/talent/LiveActivityTicker";
 import { WeeklyDigestBanner } from "@/components/talent/WeeklyDigestBanner";
 import { ReengagementPanel } from "@/components/talent/ReengagementPanel";
+import { AIMatchModal } from "@/components/talent/AIMatchModal";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { useActivity } from "@/context/ActivityContext";
@@ -24,6 +25,7 @@ export default function TalentHub() {
   const [activeTier, setActiveTier] = useState("All");
   const [minScore, setMinScore] = useState([60]);
   const [viewMode, setViewMode] = useState<"grid" | "feed">("grid");
+  const [showAiMatch, setShowAiMatch] = useState(false);
 
   const { viewedIds, invitedIds } = useActivity();
   const { pinned } = useCompare();
@@ -65,7 +67,12 @@ export default function TalentHub() {
             </p>
           </div>
           <div className="flex flex-col items-end gap-2">
-            <Button size="lg" className="gap-2 shadow-sm whitespace-nowrap">
+            <Button
+              size="lg"
+              className="gap-2 shadow-sm whitespace-nowrap"
+              onClick={() => setShowAiMatch(true)}
+              data-testid="button-run-ai-match"
+            >
               <Zap className="w-4 h-4 fill-white" />
               Run AI Match for Active Project
             </Button>
@@ -107,10 +114,17 @@ export default function TalentHub() {
               <p className="text-sm text-blue-700 font-medium">ESP32 IoT Dashboard — Budget ₹22,000</p>
             </div>
           </div>
-          <Button variant="outline" className="bg-white border-blue-200 text-blue-700 hover:bg-blue-50 font-semibold shadow-sm relative z-10">
+          <Button
+            variant="outline"
+            className="bg-white border-blue-200 text-blue-700 hover:bg-blue-50 font-semibold shadow-sm relative z-10"
+            onClick={() => setShowAiMatch(true)}
+            data-testid="button-view-matched-candidates"
+          >
             View Matched Candidates →
           </Button>
         </div>
+
+        <AIMatchModal open={showAiMatch} onClose={() => setShowAiMatch(false)} />
 
         <WeeklyDigestBanner
           feedEntries={feedEntries}
