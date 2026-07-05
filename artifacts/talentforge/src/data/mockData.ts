@@ -328,6 +328,24 @@ export const mockThreads: MessageThread[] = [
   }
 ];
 
+export const funnelTrendData = [
+  { week: "W1", invited: 4, interviewed: 2, hired: 1 },
+  { week: "W2", invited: 6, interviewed: 3, hired: 1 },
+  { week: "W3", invited: 5, interviewed: 2, hired: 0 },
+  { week: "W4", invited: 8, interviewed: 4, hired: 2 },
+  { week: "W5", invited: 7, interviewed: 3, hired: 1 },
+  { week: "W6", invited: 9, interviewed: 5, hired: 1 },
+];
+
+export const hiredCandidates = [
+  { name: "Arjun K.", domain: "ECE" },
+  { name: "Ravi T.", domain: "CS" },
+  { name: "Priya S.", domain: "CS/Data" },
+  { name: "Vikram R.", domain: "Mechanical" },
+  { name: "Deepa K.", domain: "EEE" },
+  { name: "Kavya M.", domain: "Data Science" },
+];
+
 export const spendChartData = [
   { month: "Jan", spend: 18000, industry: 65000 },
   { month: "Feb", spend: 22000, industry: 68000 },

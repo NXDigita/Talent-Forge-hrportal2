@@ -9,6 +9,7 @@ import TalentHub from "@/pages/TalentHub";
 import CandidateJourney from "@/pages/CandidateJourney";
 import HirePipeline from "@/pages/HirePipeline";
 import PayAnalytics from "@/pages/PayAnalytics";
+import HiringFunnel from "@/pages/HiringFunnel";
 import CredentialVerifier from "@/pages/CredentialVerifier";
 import PostProject from "@/pages/PostProject";
 import MessagesInbox from "@/pages/MessagesInbox";
@@ -32,6 +33,7 @@ function Router() {
         <Route path="/pipeline" component={HirePipeline} />
         <Route path="/project/new" component={PostProject} />
         <Route path="/payments" component={PayAnalytics} />
+        <Route path="/analytics/funnel" component={HiringFunnel} />
         <Route path="/verify/:hash" component={CredentialVerifier} />
         <Route path="/messages" component={MessagesInbox} />
         <Route path="/compare" component={ComparePage} />

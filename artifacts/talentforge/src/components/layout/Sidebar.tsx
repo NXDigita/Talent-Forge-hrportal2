@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Hexagon, Users, LayoutList, CreditCard, ShieldCheck, Headphones, Building2, MessageSquare, Bookmark } from "lucide-react";
+import { Hexagon, Users, LayoutList, CreditCard, ShieldCheck, Headphones, Building2, MessageSquare, Bookmark, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { mockThreads } from "@/data/mockData";
 import { useShortlist } from "@/context/ShortlistContext";
@@ -16,6 +16,7 @@ export function Sidebar() {
     { label: "Messages", icon: MessageSquare, href: "/messages", badge: totalUnread },
     { label: "Shortlists", icon: Bookmark, href: "/shortlists", badge: shortlists.length },
     { label: "Pay & Analytics", icon: CreditCard, href: "/payments" },
+    { label: "Hiring Funnel", icon: TrendingUp, href: "/analytics/funnel" },
     { label: "Verify Credentials", icon: ShieldCheck, href: "/verify/0x9f3a" },
   ];
 
