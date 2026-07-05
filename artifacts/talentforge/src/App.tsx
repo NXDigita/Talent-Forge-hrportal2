@@ -18,6 +18,7 @@ import { Layout } from "@/components/layout/Layout";
 import { CompareProvider } from "@/context/CompareContext";
 import { ShortlistProvider } from "@/context/ShortlistContext";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { ActivityProvider } from "@/context/ActivityContext";
 
 const queryClient = new QueryClient();
 
@@ -47,11 +48,13 @@ function App() {
         <ThemeProvider>
           <ShortlistProvider>
             <CompareProvider>
-              <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-                <Router />
-              </WouterRouter>
-              <RadixToaster />
-              <HotToaster position="bottom-right" />
+              <ActivityProvider>
+                <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+                  <Router />
+                </WouterRouter>
+                <RadixToaster />
+                <HotToaster position="bottom-right" />
+              </ActivityProvider>
             </CompareProvider>
           </ShortlistProvider>
         </ThemeProvider>

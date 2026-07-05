@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useParams, Link } from "wouter";
+import { useEffect } from "react";
 import { mockCandidates } from "@/data/mockData";
 import { Button } from "@/components/ui/button";
 import { MessageSquare, Mail, Award, CheckCircle2, FileText, ChevronRight, ExternalLink } from "lucide-react";
@@ -9,12 +10,19 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Area, Area
 import toast from "react-hot-toast";
 import { LiveViewerCount } from "@/components/talent/LiveViewerCount";
 import { LiveSignalDot } from "@/components/talent/LiveSignal";
+import { useActivity } from "@/context/ActivityContext";
 
 export default function CandidateJourney() {
   const { id } = useParams();
   const candidate = mockCandidates.find(c => c.id === id) || mockCandidates[0];
+  const { recordView, recordInvite } = useActivity();
+
+  useEffect(() => {
+    recordView(candidate.id);
+  }, [candidate.id]);
 
   const onInvite = () => {
+    recordInvite(candidate.id);
     toast.success(`Invitation sent to ${candidate.name}!`);
   };
 

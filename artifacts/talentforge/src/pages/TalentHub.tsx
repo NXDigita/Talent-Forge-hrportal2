@@ -1,11 +1,17 @@
-import { motion } from "framer-motion";
-import { useState } from "react";
-import { Filter, Zap } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useMemo } from "react";
+import { Filter, Zap, LayoutGrid, Sparkles } from "lucide-react";
 import { mockCandidates } from "@/data/mockData";
 import { CandidateCard } from "@/components/talent/CandidateCard";
+import { CandidateFeedCard } from "@/components/talent/CandidateFeedCard";
 import { LiveActivityTicker } from "@/components/talent/LiveActivityTicker";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { useActivity } from "@/context/ActivityContext";
+import { useCompare } from "@/context/CompareContext";
+import { useShortlist } from "@/context/ShortlistContext";
+import { buildFeed } from "@/lib/feedEngine";
+import { cn } from "@/lib/utils";
 
 const DOMAINS = ["All", "ECE", "EEE", "Mechanical", "CS/Data", "Business", "CS"];
 const TIERS = ["All", "Explorer", "Apprentice", "Practitioner", "Expert", "Master"];
@@ -15,6 +21,11 @@ export default function TalentHub() {
   const [activeDomain, setActiveDomain] = useState("All");
   const [activeTier, setActiveTier] = useState("All");
   const [minScore, setMinScore] = useState([60]);
+  const [viewMode, setViewMode] = useState<"grid" | "feed">("grid");
+
+  const { viewedIds } = useActivity();
+  const { pinned } = useCompare();
+  const { shortlists } = useShortlist();
 
   const filteredCandidates = mockCandidates.filter(c => {
     const matchesSearch = c.name.toLowerCase().includes(search.toLowerCase()) || 
@@ -24,6 +35,21 @@ export default function TalentHub() {
     const matchesScore = c.tfes >= minScore[0];
     return matchesSearch && matchesDomain && matchesTier && matchesScore;
   });
+
+  const shortlistedIds = useMemo(
+    () => Array.from(new Set(shortlists.flatMap(s => s.candidateIds))),
+    [shortlists]
+  );
+
+  const feedEntries = useMemo(
+    () =>
+      buildFeed(filteredCandidates, {
+        viewedIds,
+        pinnedIds: pinned.map(p => p.id),
+        shortlistedIds,
+      }),
+    [filteredCandidates, viewedIds, pinned, shortlistedIds]
+  );
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
@@ -36,10 +62,36 @@ export default function TalentHub() {
               AI-matched candidates with verified simulation scores. No resumes. No guesswork. Skill-first hiring.
             </p>
           </div>
-          <Button size="lg" className="gap-2 shadow-sm whitespace-nowrap">
-            <Zap className="w-4 h-4 fill-white" />
-            Run AI Match for Active Project
-          </Button>
+          <div className="flex flex-col items-end gap-2">
+            <Button size="lg" className="gap-2 shadow-sm whitespace-nowrap">
+              <Zap className="w-4 h-4 fill-white" />
+              Run AI Match for Active Project
+            </Button>
+            <div className="flex items-center gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
+              <button
+                onClick={() => setViewMode("grid")}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors",
+                  viewMode === "grid" ? "bg-white dark:bg-gray-700 text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                )}
+                data-testid="view-mode-grid"
+              >
+                <LayoutGrid className="w-3.5 h-3.5" />
+                Grid
+              </button>
+              <button
+                onClick={() => setViewMode("feed")}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors",
+                  viewMode === "feed" ? "bg-white dark:bg-gray-700 text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                )}
+                data-testid="view-mode-feed"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                For You
+              </button>
+            </div>
+          </div>
         </div>
 
         <div className="bg-gradient-to-r from-[#EFF6FF] to-[#DBEAFE] border border-blue-200 rounded-xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm relative overflow-hidden">
@@ -128,11 +180,27 @@ export default function TalentHub() {
         </div>
 
         {filteredCandidates.length > 0 ? (
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {filteredCandidates.map(candidate => (
-              <CandidateCard key={candidate.id} candidate={candidate} />
-            ))}
-          </motion.div>
+          viewMode === "grid" ? (
+            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+              {filteredCandidates.map(candidate => (
+                <CandidateCard key={candidate.id} candidate={candidate} />
+              ))}
+            </motion.div>
+          ) : (
+            <div className="flex flex-col gap-1">
+              <div className="max-w-[520px] mx-auto w-full mb-2 flex items-center gap-2 text-xs text-muted-foreground font-medium">
+                <Sparkles className="w-3.5 h-3.5 text-primary" />
+                Ranked for you based on what you've viewed, compared, and shortlisted
+              </div>
+              <AnimatePresence mode="popLayout">
+                <motion.div layout className="flex flex-col gap-6">
+                  {feedEntries.map(({ candidate, reason }) => (
+                    <CandidateFeedCard key={candidate.id} candidate={candidate} reason={reason} />
+                  ))}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          )
         ) : (
           <div className="py-20 text-center flex flex-col items-center bg-white rounded-xl border border-dashed border-gray-300">
             <Filter className="w-10 h-10 text-gray-300 mb-4" />

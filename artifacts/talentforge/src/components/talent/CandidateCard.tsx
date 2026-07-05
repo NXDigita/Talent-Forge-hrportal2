@@ -5,6 +5,7 @@ import { CheckCircle2, Award, Zap, GitCompareArrows, Check, Bookmark, Plus, X } 
 import { Button } from "@/components/ui/button";
 import { useCompare } from "@/context/CompareContext";
 import { useShortlist } from "@/context/ShortlistContext";
+import { useActivity } from "@/context/ActivityContext";
 import { cn } from "@/lib/utils";
 import toast from "react-hot-toast";
 import { LiveSignalDot } from "@/components/talent/LiveSignal";
@@ -86,6 +87,7 @@ function SaveToListDropdown({ candidate, onClose }: { candidate: any; onClose: (
 export function CandidateCard({ candidate }: { candidate: any }) {
   const { toggle, isPinned, canPin } = useCompare();
   const { getShortlistsForCandidate } = useShortlist();
+  const { recordView, recordInvite } = useActivity();
   const pinned = isPinned(candidate.id);
   const savedLists = getShortlistsForCandidate(candidate.id);
   const isSaved = savedLists.length > 0;
@@ -244,12 +246,12 @@ export function CandidateCard({ candidate }: { candidate: any }) {
       </div>
 
       <div className="p-4 pt-2 bg-gray-50/80 border-t border-border flex gap-3">
-        <Link href={`/candidate/${candidate.id}`} className="flex-1">
+        <Link href={`/candidate/${candidate.id}`} className="flex-1" onClick={() => recordView(candidate.id)}>
           <Button variant="outline" className="w-full bg-white font-semibold" data-testid={`button-view-journey-${candidate.id}`}>
             View Journey
           </Button>
         </Link>
-        <Link href={`/messages?compose=${candidate.id}`} className="flex-1">
+        <Link href={`/messages?compose=${candidate.id}`} className="flex-1" onClick={() => recordInvite(candidate.id)}>
           <Button className="w-full font-semibold shadow-sm" data-testid={`button-invite-${candidate.id}`}>
             Invite to Project
           </Button>
