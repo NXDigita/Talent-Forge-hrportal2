@@ -19,6 +19,7 @@ import { CompareProvider } from "@/context/CompareContext";
 import { ShortlistProvider } from "@/context/ShortlistContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { ActivityProvider } from "@/context/ActivityContext";
+import { StreakProvider } from "@/context/StreakContext";
 
 const queryClient = new QueryClient();
 
@@ -48,13 +49,15 @@ function App() {
         <ThemeProvider>
           <ShortlistProvider>
             <CompareProvider>
-              <ActivityProvider>
-                <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-                  <Router />
-                </WouterRouter>
-                <RadixToaster />
-                <HotToaster position="bottom-right" />
-              </ActivityProvider>
+              <StreakProvider>
+                <ActivityProvider>
+                  <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+                    <Router />
+                  </WouterRouter>
+                  <RadixToaster />
+                  <HotToaster position="bottom-right" />
+                </ActivityProvider>
+              </StreakProvider>
             </CompareProvider>
           </ShortlistProvider>
         </ThemeProvider>

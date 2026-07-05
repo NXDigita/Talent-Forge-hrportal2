@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, ReactNode } from "react";
+import { useStreak } from "@/context/StreakContext";
 
 interface ActivityContextValue {
   viewedIds: string[];
@@ -12,16 +13,19 @@ const ActivityContext = createContext<ActivityContextValue | null>(null);
 export function ActivityProvider({ children }: { children: ReactNode }) {
   const [viewedIds, setViewedIds] = useState<string[]>([]);
   const [invitedIds, setInvitedIds] = useState<string[]>([]);
+  const { recordActivity } = useStreak();
 
   const recordView = (candidateId: string) => {
     setViewedIds(prev => {
       const withoutId = prev.filter(id => id !== candidateId);
       return [candidateId, ...withoutId].slice(0, 20);
     });
+    recordActivity();
   };
 
   const recordInvite = (candidateId: string) => {
     setInvitedIds(prev => (prev.includes(candidateId) ? prev : [candidateId, ...prev]));
+    recordActivity();
   };
 
   return (

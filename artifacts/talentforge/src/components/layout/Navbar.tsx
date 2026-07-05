@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Search, Bell, Plus, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/context/ThemeContext";
+import { StreakBadge } from "@/components/talent/StreakBadge";
 
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -22,6 +23,8 @@ export function Navbar() {
       </div>
 
       <div className="flex items-center gap-3 ml-auto">
+        <StreakBadge />
+
         <Link href="/project/new">
           <Button className="bg-primary hover:bg-primary/90 text-white shadow-sm font-medium h-9 px-4 gap-2">
             <Plus className="w-4 h-4" />
