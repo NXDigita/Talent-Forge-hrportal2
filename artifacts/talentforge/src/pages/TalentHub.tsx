@@ -5,6 +5,7 @@ import { mockCandidates } from "@/data/mockData";
 import { CandidateCard } from "@/components/talent/CandidateCard";
 import { CandidateFeedCard } from "@/components/talent/CandidateFeedCard";
 import { LiveActivityTicker } from "@/components/talent/LiveActivityTicker";
+import { WeeklyDigestBanner } from "@/components/talent/WeeklyDigestBanner";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { useActivity } from "@/context/ActivityContext";
@@ -23,7 +24,7 @@ export default function TalentHub() {
   const [minScore, setMinScore] = useState([60]);
   const [viewMode, setViewMode] = useState<"grid" | "feed">("grid");
 
-  const { viewedIds } = useActivity();
+  const { viewedIds, invitedIds } = useActivity();
   const { pinned } = useCompare();
   const { shortlists } = useShortlist();
 
@@ -109,6 +110,13 @@ export default function TalentHub() {
             View Matched Candidates →
           </Button>
         </div>
+
+        <WeeklyDigestBanner
+          feedEntries={feedEntries}
+          viewedCount={viewedIds.length}
+          invitedCount={invitedIds.length}
+          onViewFeed={() => setViewMode("feed")}
+        />
 
         <LiveActivityTicker />
 
