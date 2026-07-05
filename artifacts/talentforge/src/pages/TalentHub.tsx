@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Filter, Zap } from "lucide-react";
 import { mockCandidates } from "@/data/mockData";
 import { CandidateCard } from "@/components/talent/CandidateCard";
+import { LiveActivityTicker } from "@/components/talent/LiveActivityTicker";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 
@@ -57,7 +58,9 @@ export default function TalentHub() {
           </Button>
         </div>
 
-        <div className="bg-white border border-border rounded-xl p-4 shadow-sm sticky top-[88px] z-20 space-y-4">
+        <LiveActivityTicker />
+
+        <div className="bg-card border border-border rounded-xl p-4 shadow-sm sticky top-[88px] z-20 space-y-4">
           <div className="flex flex-col lg:flex-row gap-4">
             <div className="flex-1">
               <input 

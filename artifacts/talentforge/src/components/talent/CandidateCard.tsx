@@ -7,6 +7,7 @@ import { useCompare } from "@/context/CompareContext";
 import { useShortlist } from "@/context/ShortlistContext";
 import { cn } from "@/lib/utils";
 import toast from "react-hot-toast";
+import { LiveSignalDot } from "@/components/talent/LiveSignal";
 
 function SaveToListDropdown({ candidate, onClose }: { candidate: any; onClose: () => void }) {
   const { shortlists, addToShortlist, removeFromShortlist, isInShortlist } = useShortlist();
@@ -129,6 +130,13 @@ export function CandidateCard({ candidate }: { candidate: any }) {
             <div>
               <h3 className="font-bold text-foreground text-lg leading-tight">{candidate.name}</h3>
               <p className="text-sm text-muted-foreground">{candidate.location}</p>
+              {candidate.liveSignal && (
+                <LiveSignalDot
+                  type={candidate.liveSignal.type}
+                  label={candidate.liveSignal.label}
+                  className="mt-1.5"
+                />
+              )}
             </div>
           </div>
 
