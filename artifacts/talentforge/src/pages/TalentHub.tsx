@@ -6,6 +6,7 @@ import { CandidateCard } from "@/components/talent/CandidateCard";
 import { CandidateFeedCard } from "@/components/talent/CandidateFeedCard";
 import { LiveActivityTicker } from "@/components/talent/LiveActivityTicker";
 import { WeeklyDigestBanner } from "@/components/talent/WeeklyDigestBanner";
+import { ReengagementPanel } from "@/components/talent/ReengagementPanel";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { useActivity } from "@/context/ActivityContext";
@@ -119,6 +120,8 @@ export default function TalentHub() {
         />
 
         <LiveActivityTicker />
+
+        <ReengagementPanel />
 
         <div className="bg-card border border-border rounded-xl p-4 shadow-sm sticky top-[88px] z-20 space-y-4">
           <div className="flex flex-col lg:flex-row gap-4">
