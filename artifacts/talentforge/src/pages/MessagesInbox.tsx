@@ -32,6 +32,7 @@ export default function MessagesInbox() {
   const [, navigate] = useLocation();
   const params = new URLSearchParams(searchStr);
   const composeId = params.get("compose");
+  const draftParam = params.get("draft");
 
   const [threads, setThreads] = useState<MessageThread[]>(() => {
     if (composeId) {
@@ -66,7 +67,7 @@ export default function MessagesInbox() {
     return mockThreads[0].id;
   });
 
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useState(() => draftParam ?? "");
   const [searchQuery, setSearchQuery] = useState("");
   const [showComposeModal, setShowComposeModal] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
